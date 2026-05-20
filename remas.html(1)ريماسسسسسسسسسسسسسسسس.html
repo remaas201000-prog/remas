@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>WEB NET</title>
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700&display=swap"
+rel="stylesheet">
+
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Cairo;
+scroll-behavior:smooth;
+}
+
+
+body{
+
+background:#111;
+color:white;
+
+}
+
+
+
+/* header */
+
+header{
+
+background:#0f172a;
+position:sticky;
+top:0;
+z-index:1000;
+
+}
+
+
+.top-nav{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px;
+
+}
+
+
+.logo{
+
+font-size:30px;
+font-weight:bold;
+
+}
+
+
+.logo span{
+
+color:#00d2ff;
+
+}
+
+
+
+.main-menu{
+
+display:flex;
+justify-content:center;
+gap:40px;
+padding:15px;
+background:#1e293b;
+
+}
+
+
+.main-menu a{
+
+color:white;
+text-decoration:none;
+font-size:18px;
+
+}
+
+
+.main-menu a:hover{
+
+color:#00d2ff;
+
+}
+
+
+/* السلة */
+
+
+.cart{
+
+font-size:30px;
+cursor:pointer;
+position:relative;
+
+}
+
+
+.cart-count{
+
+position:absolute;
+
+top:-8px;
+
+right:-8px;
+
+background:red;
+
+width:22px;
+
+height:22px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+border-radius:50%;
+
+font-size:12px;
+
+}
+
+
+
+/* sections */
+
+
+section{
+
+padding:80px 8%;
+
+}
+
+
+
+h2{
+
+text-align:center;
+margin-bottom:40px;
+
+}
+
+
+
+/* من نحن */
+
+.about{
+
+background:white;
+color:black;
+padding:30px;
+display:flex;
+gap:30px;
+border-radius:15px;
+
+}
+
+
+.about img{
+
+width:40%;
+border-radius:10px;
+
+}
+
+
+
+
+/* المنتجات */
+
+.product-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(3,1fr);
+
+gap:25px;
+
+}
+
+
+.product{
+
+background:#222;
+padding:20px;
+border-radius:10px;
+text-align:center;
+
+}
+
+
+.product img{
+
+width:100%;
+height:180px;
+object-fit:cover;
+border-radius:10px;
+
+}
+
+
+
+.price{
+
+color:#00ff88;
+margin:15px;
+font-size:22px;
+
+}
+
+
+button{
+
+background:#00d2ff;
+border:none;
+padding:12px;
+width:100%;
+cursor:pointer;
+border-radius:10px;
+font-size:16px;
+
+}
+
+
+button:hover{
+
+background:#3a7bd5;
+color:white;
+
+}
+
+
+
+/* تواصل */
+
+.contact{
+
+display:grid;
+
+grid-template-columns:
+repeat(3,1fr);
+
+gap:20px;
+
+}
+
+
+.box{
+
+background:#222;
+padding:30px;
+border-radius:10px;
+text-align:center;
+
+}
+
+
+
+/* السلة */
+
+#cartModal{
+
+display:none;
+
+position:fixed;
+
+top:0;
+
+left:0;
+
+width:100%;
+
+height:100%;
+
+background:rgba(0,0,0,.8);
+
+z-index:9999;
+
+}
+
+
+.cart-box{
+
+background:white;
+
+color:black;
+
+width:350px;
+
+margin:100px auto;
+
+padding:20px;
+
+border-radius:15px;
+
+}
+
+
+
+footer{
+
+background:#0f172a;
+padding:30px;
+text-align:center;
+
+}
+
+
+
+@media(max-width:768px){
+
+.product-grid{
+
+grid-template-columns:1fr;
+
+}
+
+
+.contact{
+
+grid-template-columns:1fr;
+
+}
+
+
+.about{
+
+flex-direction:column;
+
+}
+
+
+.about img{
+
+width:100%;
+
+}
+
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+
+<header>
+
+
+<div class="top-nav">
+
+
+<div class="logo">
+
+WEB <span>NET</span>
+
+</div>
+
+
+
+<div class="cart"
+onclick="openCart()">
+
+🛒
+
+<span
+class="cart-count"
+id="cart-count">
+
+0
+
+</span>
+
+</div>
+
+
+</div>
+
+
+
+<nav class="main-menu">
+
+
+<a href="#home">
+
+الرئيسية
+
+</a>
+
+
+
+<a href="#about">
+
+من نحن
+
+</a>
+
+
+
+<a href="#store">
+
+المتجر
+
+</a>
+
+
+
+<a href="#info">
+
+معلومات الموقع
+
+</a>
+
+
+
+<a href="#contact">
+
+تواصل معنا
+
+</a>
+
+
+</nav>
+
+
+</header>
+
+
+
+
+
+<section id="home">
+
+
+<h2>
+
+مرحبا بكم في WEB NET
+
+</h2>
+
+
+<p style="text-align:center">
+
+أفضل متجر إلكترونيات بالأردن
+
+</p>
+
+
+</section>
+
+
+
+
+
+
+<section id="about">
+
+
+<h2>
+
+من نحن
+
+</h2>
+
+
+<div class="about">
+
+
+<img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600">
+
+
+<div>
+
+WEB NET متجر متخصص بالإلكترونيات الحديثة والأجهزة الذكية.
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+<section id="store">
+
+
+<h2>
+
+المنتجات
+
+</h2>
+
+
+
+<div class="product-grid">
+
+
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1606144042614-b2417e99c4e3?w=400">
+
+<h3>
+
+بلايستيشن
+
+</h3>
+
+
+<div class="price">
+
+350 دينار
+
+</div>
+
+
+<button onclick="addToCart('بلايستيشن',350)">
+
+أضف للسلة
+
+</button>
+
+
+</div>
+
+
+
+
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400">
+
+<h3>
+
+ايفون
+
+</h3>
+
+
+<div class="price">
+
+500 دينار
+
+</div>
+
+
+<button onclick="addToCart('ايفون',500)">
+
+أضف للسلة
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400">
+
+<h3>
+
+لابتوب
+
+</h3>
+
+
+<div class="price">
+
+650 دينار
+
+</div>
+
+
+<button onclick="addToCart('لابتوب',650)">
+
+أضف للسلة
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400">
+
+<h3>
+
+سماعات
+
+</h3>
+
+
+<div class="price">
+
+45 دينار
+
+</div>
+
+
+<button onclick="addToCart('سماعات',45)">
+
+أضف للسلة
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?w=400">
+
+<h3>
+
+تلفزيون
+
+</h3>
+
+
+<div class="price">
+
+700 دينار
+
+</div>
+
+
+<button onclick="addToCart('تلفزيون',700)">
+
+أضف للسلة
+
+</button>
+
+
+</div>
+
+
+
+
+
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400">
+
+<h3>
+
+ايباد
+
+</h3>
+
+
+<div class="price">
+
+300 دينار
+
+</div>
+
+
+<button onclick="addToCart('ايباد',300)">
+
+أضف للسلة
+
+</button>
+
+
+</div>
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400">
+
+<h3>
+
+كاميرا احترافية
+
+</h3>
+
+
+<div class="price">
+
+450 دينار
+
+</div>
+
+
+<button onclick="addToCart('كاميرا احترافية',450)">
+
+أضف للسلة
+
+</button>
+
+
+</div>
+
+
+<div class="product">
+
+<img src="https://images.unsplash.com/photo-1606220588913-b3aacb4d2f46?w=400">
+
+<h3>
+
+AirPods Pro
+
+</h3>
+
+
+<div class="price">
+
+120 دينار
+
+</div>
+
+
+<button onclick="addToCart('AirPods Pro',120)">
+
+أضف للسلة
+
+</button>
+
+
+</div>
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+<section id="info">
+
+
+<h2>
+
+معلومات الموقع
+
+</h2>
+
+
+<p style="text-align:center">
+
+تم تطوير الموقع باستخدام HTML CSS JAVASCRIPT
+
+</p>
+
+
+</section>
+
+
+
+
+
+
+
+<section id="contact">
+
+
+<h2>
+
+تواصل معنا
+
+</h2>
+
+
+
+<div class="contact">
+
+
+<div class="box">
+
+📍 عمان - الأردن
+
+</div>
+
+
+
+<div class="box">
+
+📞 +9627XXXXXXX
+
+</div>
+
+
+
+<div class="box">
+
+✉ info@webnet.com
+
+</div>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+<footer>
+
+WEB NET © 2026
+
+</footer>
+
+
+
+
+
+
+<!-- نافذة السلة -->
+
+
+<div id="cartModal">
+
+
+<div class="cart-box">
+
+
+<h2>
+
+🛒 السلة
+
+</h2>
+
+
+<div id="cart-items">
+
+لا يوجد منتجات
+
+</div>
+
+
+<br>
+
+
+<button onclick="closeCart()">
+
+اغلاق
+
+</button>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+<script>
+
+
+let cart=[];
+
+
+
+function addToCart(
+
+name,
+price
+
+){
+
+cart.push({
+
+name:name,
+
+price:price
+
+});
+
+
+document.getElementById(
+
+"cart-count"
+
+).innerText=
+
+cart.length;
+
+
+
+alert(
+
+"تمت إضافة المنتج"
+
+);
+
+}
+
+
+
+
+function openCart(){
+
+
+let items=
+
+document.getElementById(
+
+"cart-items"
+
+);
+
+
+
+if(
+
+cart.length==0
+
+){
+
+items.innerHTML=
+
+"لا يوجد منتجات";
+
+
+}
+
+
+else{
+
+
+items.innerHTML="";
+
+
+cart.forEach(
+
+item=>{
+
+
+items.innerHTML+=`
+
+<p>
+
+${item.name}
+
+-
+
+${item.price}
+
+دينار
+
+</p>
+
+<hr>
+
+`;
+
+
+});
+
+
+}
+
+
+
+document.getElementById(
+
+"cartModal"
+
+).style.display=
+
+"block";
+
+
+}
+
+
+
+
+function closeCart(){
+
+
+document.getElementById(
+
+"cartModal"
+
+).style.display=
+
+"none";
+
+
+}
+
+
+
+</script>
+
+
+
+</body>
+</html>
